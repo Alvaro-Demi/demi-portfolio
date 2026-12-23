@@ -64,6 +64,8 @@
 .contact-actions {
   display: grid;
   place-items: center;
+  /* Formulario y aviso, juntos: se centran como un bloque */
+  align-content: center;
 }
 
 /* ==========================================================================
@@ -784,6 +786,17 @@
   text-underline-offset: 0.3em;
 }
 
+/* Aviso bajo la tarjeta: cómo se envía el mensaje y para qué se usan los datos */
+.contact-privacy {
+  inline-size: min(100%, 26rem);
+  margin-block-start: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .inquiry,
   .inquiry *,
@@ -893,6 +906,10 @@
   .inquiry__input--textarea {
     max-block-size: 6rem;
   }
+
+  .contact-privacy {
+    margin-block-start: var(--space-2);
+  }
 }
 
 /* Tablet y escritorio: Contacto + footer = una pantalla; al encajar aquí, el footer queda al pie */
@@ -902,8 +919,12 @@
     --title-size: min(13vw, 9svh);
   }
 
-  .inquiry {
+  .inquiry,
+  .contact-privacy {
     inline-size: min(100%, 28rem);
+  }
+
+  .inquiry {
     font-size: 1rem;
   }
 

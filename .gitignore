@@ -54,3 +54,5 @@ Thumbs.db
 
 # Originales de vídeo (solo se versiona la salida en public/videos)
 /videos-src/*
+.agents/hooks.json
+.cursor/hooks.json
