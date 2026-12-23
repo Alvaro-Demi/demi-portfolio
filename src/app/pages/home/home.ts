@@ -23,14 +23,25 @@ import {
 } from '../../data/home.data';
 import { YOUTUBE_VIEWS } from '../../data/youtube-views';
 import { WorkEntry } from '../../models/photo';
-import { parseYoutubeUrl } from '../../shared/youtube';
+import { parseYoutubeUrl, resolveCoverSrc } from '../../shared/youtube';
 
-/** Añade a cada videoclip sus visualizaciones en YouTube, si se conocen. */
-const withViews = (entries: readonly WorkEntry[]): readonly WorkEntry[] =>
+/** Portada que se ve si un videoclip pide la de YouTube pero su enlace no es un vídeo válido. */
+const MISSING_COVER = 'images/placeholders/foto-01.svg';
+
+/**
+ * Completa cada videoclip: la portada de YouTube (si `photo.src` es 'youtube') y sus
+ * visualizaciones en YouTube, si se conocen.
+ */
+const withYoutube = (entries: readonly WorkEntry[]): readonly WorkEntry[] =>
   entries.map((entry) => {
     const id = parseYoutubeUrl(entry.youtubeUrl)?.id;
     const views = id ? YOUTUBE_VIEWS[id] : undefined;
-    return views === undefined ? entry : { ...entry, views };
+    const src = resolveCoverSrc(entry.photo.src, entry.youtubeUrl) ?? MISSING_COVER;
+    return {
+      ...entry,
+      photo: src === entry.photo.src ? entry.photo : { ...entry.photo, src },
+      ...(views === undefined ? {} : { views }),
+    };
   });
 
 /** Página contenedora: reúne los datos y se los pasa a cada sección. */
@@ -52,7 +63,7 @@ const withViews = (entries: readonly WorkEntry[]): readonly WorkEntry[] =>
 })
 export class Home {
   protected readonly heroPhoto = HERO_PHOTO;
-  protected readonly videoclips = withViews(VIDEOCLIPS);
+  protected readonly videoclips = withYoutube(VIDEOCLIPS);
   protected readonly socialReels = SOCIAL_REELS;
   protected readonly backstageFrames = INTERLUDE_SEQUENCE;
   protected readonly stories = PHOTO_STORIES;

@@ -64,6 +64,27 @@ export function youtubeEmbedUrl(video: YoutubeVideo, origin: string): string {
   return `${YOUTUBE_EMBED_ORIGIN}/embed/${video.id}?${params}`;
 }
 
+/**
+ * Valor de `photo.src` (en home.data.ts) para usar como portada la miniatura del vídeo en
+ * YouTube. `npm run images` la descarga a images-src/ y la publica como las demás fotos.
+ */
+export const YOUTUBE_COVER = 'youtube';
+
+/** Id con el que se guarda y publica la miniatura de un vídeo: images-src/yt-{id}.jpg. */
+export function youtubeCoverId(video: YoutubeVideo): string {
+  return `yt-${video.id}`;
+}
+
+/**
+ * El id real de la foto de una portada: si es `YOUTUBE_COVER`, el de la miniatura de su vídeo
+ * (`null` si la URL no es un vídeo válido); si no, el mismo `src`.
+ */
+export function resolveCoverSrc(src: string, youtubeUrl: string | null): string | null {
+  if (src !== YOUTUBE_COVER) return src;
+  const video = parseYoutubeUrl(youtubeUrl);
+  return video ? youtubeCoverId(video) : null;
+}
+
 /** URL de YouTube para verlo allí (enlace de respaldo). */
 export function youtubeWatchUrl(video: YoutubeVideo): string {
   return `https://www.youtube.com/watch?v=${video.id}${video.start ? `&t=${video.start}s` : ''}`;

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://demi-web.netlify.app/sitemap.xml
+Sitemap: https://www.alvarodemi.com/sitemap.xml

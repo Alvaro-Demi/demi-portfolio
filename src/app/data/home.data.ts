@@ -33,12 +33,19 @@ export const HERO_PHOTO: Photo = {
  * Bajo cada portada se ven sus visualizaciones en YouTube: las saca `npm run views` (se
  * ejecuta solo antes de cada build) a partir de `youtubeUrl`. No hay que escribirlas aquí.
  *
- * Para rellenar un hueco (04, 05, 06):
- *   1. Copia la portada a images-src/ con su id (p. ej. images-src/work-08.jpg).
- *   2. En el hueco: `src` → ese id ('work-08'); `title`, `year`, `youtubeUrl` y `alt`.
- *   3. Ejecuta `npm run images` y copia `width` y `height` de la tabla que imprime.
- * Mientras un hueco tenga la portada de ejemplo (images/placeholders/…), se ve en la web.
- * Para quitar un hueco que no vayas a usar, borra su bloque entero.
+ * Para añadir un videoclip:
+ *   1. Copia un bloque de la lista y pégalo donde quieras que salga (el orden es el de la cinta).
+ *   2. Cambia `id` (único, p. ej. 'nuevo-tema'), `title`, `year` y `youtubeUrl`
+ *      (sin el `?si=…` que añade el botón «Compartir»).
+ *   3. Portada:
+ *      - La de YouTube: `src: 'youtube'`, `width: 1280`, `height: 720`.
+ *      - Una propia: cópiala a images-src/ con un id (images-src/work-08.jpg) y `src: 'work-08'`.
+ *      En los dos casos, un `alt` que describa lo que se ve.
+ *   4. Ejecuta `npm run images` y comprueba en la tabla que `width` y `height` coinciden.
+ *   5. Sube los cambios a git, también las fotos nuevas de public/images/photos/. Al publicar,
+ *      Netlify saca solo sus visualizaciones (en local: `npm run views`).
+ * Las portadas de YouTube se guardan en images-src/yt-{id}.jpg: si cambian la portada en
+ * YouTube, borra ese archivo y vuelve a ejecutar `npm run images`.
  */
 export const VIDEOCLIPS: readonly WorkEntry[] = [
   {
@@ -87,52 +94,49 @@ export const VIDEOCLIPS: readonly WorkEntry[] = [
       height: 1080,
     },
   },
-  // --- Hueco 04: rellénalo (ver arriba) -------------------------------------
   {
-    id: 'videoclip-04',
+    id: 'pantera',
     artist: 'Al Safir',
-    title: 'Título del videoclip 04',
+    title: 'Pantera — Al Safir',
     context: 'Videoclip',
     type: 'video',
-    year: null,
-    youtubeUrl: null, // 'https://www.youtube.com/watch?v=…'
+    year: 2023,
+    youtubeUrl: 'https://www.youtube.com/watch?v=ger3d8UWZAI',
     photo: {
-      src: 'images/placeholders/foto-04.svg', // → 'work-08'
-      alt: 'Portada del videoclip 04',
-      width: 1600,
-      height: 900,
+      src: 'youtube',
+      alt: 'Portada del videoclip «Pantera»: título en verde sobre un campo dorado al atardecer, con el artista caminando de espaldas',
+      width: 1280,
+      height: 720,
     },
   },
-  // --- Hueco 05: rellénalo (ver arriba) -------------------------------------
   {
-    id: 'videoclip-05',
+    id: 'ruina',
     artist: 'Al Safir',
-    title: 'Título del videoclip 05',
+    title: 'Ruina — Al Safir x Il Rope x Rozas',
     context: 'Videoclip',
     type: 'video',
-    year: null,
-    youtubeUrl: null, // 'https://www.youtube.com/watch?v=…'
+    year: 2026,
+    youtubeUrl: 'https://www.youtube.com/watch?v=P8wPf1CQXuI',
     photo: {
-      src: 'images/placeholders/foto-05.svg', // → 'work-09'
-      alt: 'Portada del videoclip 05',
-      width: 1600,
-      height: 900,
+      src: 'youtube',
+      alt: 'Fotograma del videoclip «Ruina»: un grupo de jóvenes en el reservado oscuro de una discoteca, con botellas sobre las mesas',
+      width: 1280,
+      height: 720,
     },
   },
-  // --- Hueco 06: rellénalo (ver arriba) -------------------------------------
   {
-    id: 'videoclip-06',
+    id: 'solo',
     artist: 'Al Safir',
-    title: 'Título del videoclip 06',
+    title: 'Solo — Al Safir',
     context: 'Videoclip',
     type: 'video',
-    year: null,
-    youtubeUrl: null, // 'https://www.youtube.com/watch?v=…'
+    year: 2026,
+    youtubeUrl: 'https://www.youtube.com/watch?v=4kNs00ynWvo',
     photo: {
-      src: 'images/placeholders/foto-06.svg', // → 'work-10'
-      alt: 'Portada del videoclip 06',
-      width: 1600,
-      height: 900,
+      src: 'youtube',
+      alt: 'Fotograma del videoclip «Solo»: un boxeador sin camiseta, agachado y concentrado, en un gimnasio de muay thai',
+      width: 1280,
+      height: 720,
     },
   },
 ];

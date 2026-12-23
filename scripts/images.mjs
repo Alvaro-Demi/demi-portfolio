@@ -9,11 +9,12 @@
  *
  * Uso: npm run images
  */
-import { mkdir, readdir, rm } from 'node:fs/promises';
+import { access, mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import { basename, extname, join } from 'node:path';
 import sharp from 'sharp';
 import * as data from '../src/app/data/home.data.ts';
 import { PANORAMA_MIN_RATIO, PANORAMA_WIDTHS, PHOTO_WIDTHS } from '../src/app/shared/image-loader.ts';
+import { parseYoutubeUrl, YOUTUBE_COVER, youtubeCoverId } from '../src/app/shared/youtube.ts';
 
 const SRC_DIR = 'images-src';
 const OUT_DIR = 'public/images/photos';
@@ -29,10 +30,54 @@ const photos = new Map(); // id → Photo
   if (value === null || typeof value !== 'object') return;
   if (typeof value.src === 'string' && typeof value.width === 'number' && typeof value.alt === 'string') {
     // Los placeholders .svg se sirven tal cual desde public/: no tienen original que procesar.
-    if (!value.src.endsWith('.svg')) photos.set(value.src, value);
+    // Las portadas de YouTube se resuelven abajo.
+    if (!value.src.endsWith('.svg') && value.src !== YOUTUBE_COVER) photos.set(value.src, value);
   }
   Object.values(value).forEach(collect);
 })(Object.values(data));
+
+/* --- Portadas de YouTube (photo.src: 'youtube') ----------------------------- */
+
+await mkdir(SRC_DIR, { recursive: true });
+
+/**
+ * Descarga la miniatura del vídeo a images-src/yt-{id}.jpg (si ya está, no la vuelve a pedir:
+ * para actualizarla, borra el archivo). La mejor que exista: maxres (1280×720) o, si el vídeo
+ * no la tiene, sd/hq (4:3, con franjas negras).
+ */
+async function downloadCover(video, file) {
+  for (const size of ['maxresdefault', 'sddefault', 'hqdefault']) {
+    const response = await fetch(`https://i.ytimg.com/vi/${video.id}/${size}.jpg`);
+    if (!response.ok) continue;
+    await writeFile(file, Buffer.from(await response.arrayBuffer()));
+    if (size !== 'maxresdefault') {
+      console.warn(`Aviso: el vídeo ${video.id} no tiene portada en alta; se usa ${size} (4:3, con franjas negras).`);
+    }
+    return;
+  }
+  throw new Error(`no se pudo descargar la portada del vídeo ${video.id}`);
+}
+
+for (const entry of data.VIDEOCLIPS) {
+  if (entry.photo.src !== YOUTUBE_COVER) continue;
+  const video = parseYoutubeUrl(entry.youtubeUrl);
+  if (!video) {
+    console.error(`«${entry.id}» usa la portada de YouTube pero su youtubeUrl no es un vídeo válido.`);
+    process.exit(1);
+  }
+  const id = youtubeCoverId(video);
+  const file = join(SRC_DIR, `${id}.jpg`);
+  const exists = await access(file).then(() => true, () => false);
+  if (!exists) {
+    try {
+      await downloadCover(video, file);
+    } catch (error) {
+      console.error(`«${entry.id}»: ${error.message}`);
+      process.exit(1);
+    }
+  }
+  photos.set(id, { ...entry.photo, src: id });
+}
 
 /* --- Originales ----------------------------------------------------------- */
 
