@@ -53,6 +53,18 @@
                 <span class="rib-go">↗</span>
               }
             </span>
+            @if (entry.views !== undefined) {
+              <!-- Bajo la portada, y doblándose con ella: las visualizaciones en YouTube.
+                   Como el título, el texto real solo va en la primera franja -->
+              <span class="rib-views" [style.--k]="k">
+                @if (k === 0) {
+                  <span class="rib-views-count">{{ views(entry) }}</span>&ngsp;<span>visualizaciones en YouTube</span>
+                } @else {
+                  <span class="rib-views-count" [attr.data-text]="views(entry)"></span>
+                  <span data-text="visualizaciones en YouTube"></span>
+                }
+              </span>
+            }
           </span>
         }
       </a>

@@ -4,11 +4,13 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "prebuild": "npm run views",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "images": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/images.mjs",
-    "videos": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/videos.mjs"
+    "videos": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/videos.mjs",
+    "views": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/views.mjs"
   },
   "private": true,
   "packageManager": "npm@10.9.9",

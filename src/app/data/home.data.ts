@@ -29,6 +29,16 @@ export const HERO_PHOTO: Photo = {
  * Las portadas van en una cinta 3D que se arrastra (video-ribbon), en este orden; la primera
  * empieza en el centro. Cada tarjeta enlaza a su `youtubeUrl` (sin URL, no enlaza).
  * Puedes añadir más: la cinta se adapta sola.
+ *
+ * Bajo cada portada se ven sus visualizaciones en YouTube: las saca `npm run views` (se
+ * ejecuta solo antes de cada build) a partir de `youtubeUrl`. No hay que escribirlas aquí.
+ *
+ * Para rellenar un hueco (04, 05, 06):
+ *   1. Copia la portada a images-src/ con su id (p. ej. images-src/work-08.jpg).
+ *   2. En el hueco: `src` → ese id ('work-08'); `title`, `year`, `youtubeUrl` y `alt`.
+ *   3. Ejecuta `npm run images` y copia `width` y `height` de la tabla que imprime.
+ * Mientras un hueco tenga la portada de ejemplo (images/placeholders/…), se ve en la web.
+ * Para quitar un hueco que no vayas a usar, borra su bloque entero.
  */
 export const VIDEOCLIPS: readonly WorkEntry[] = [
   {
@@ -75,6 +85,54 @@ export const VIDEOCLIPS: readonly WorkEntry[] = [
       // Tamaño real del original (16:9): con otra proporción se recortaría el título.
       width: 1920,
       height: 1080,
+    },
+  },
+  // --- Hueco 04: rellénalo (ver arriba) -------------------------------------
+  {
+    id: 'videoclip-04',
+    artist: 'Al Safir',
+    title: 'Título del videoclip 04',
+    context: 'Videoclip',
+    type: 'video',
+    year: null,
+    youtubeUrl: null, // 'https://www.youtube.com/watch?v=…'
+    photo: {
+      src: 'images/placeholders/foto-04.svg', // → 'work-08'
+      alt: 'Portada del videoclip 04',
+      width: 1600,
+      height: 900,
+    },
+  },
+  // --- Hueco 05: rellénalo (ver arriba) -------------------------------------
+  {
+    id: 'videoclip-05',
+    artist: 'Al Safir',
+    title: 'Título del videoclip 05',
+    context: 'Videoclip',
+    type: 'video',
+    year: null,
+    youtubeUrl: null, // 'https://www.youtube.com/watch?v=…'
+    photo: {
+      src: 'images/placeholders/foto-05.svg', // → 'work-09'
+      alt: 'Portada del videoclip 05',
+      width: 1600,
+      height: 900,
+    },
+  },
+  // --- Hueco 06: rellénalo (ver arriba) -------------------------------------
+  {
+    id: 'videoclip-06',
+    artist: 'Al Safir',
+    title: 'Título del videoclip 06',
+    context: 'Videoclip',
+    type: 'video',
+    year: null,
+    youtubeUrl: null, // 'https://www.youtube.com/watch?v=…'
+    photo: {
+      src: 'images/placeholders/foto-06.svg', // → 'work-10'
+      alt: 'Portada del videoclip 06',
+      width: 1600,
+      height: 900,
     },
   },
 ];

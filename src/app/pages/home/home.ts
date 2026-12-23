@@ -21,6 +21,17 @@ import {
   SOCIAL_REELS,
   VIDEOCLIPS,
 } from '../../data/home.data';
+import { YOUTUBE_VIEWS } from '../../data/youtube-views';
+import { WorkEntry } from '../../models/photo';
+import { parseYoutubeUrl } from '../../shared/youtube';
+
+/** Añade a cada videoclip sus visualizaciones en YouTube, si se conocen. */
+const withViews = (entries: readonly WorkEntry[]): readonly WorkEntry[] =>
+  entries.map((entry) => {
+    const id = parseYoutubeUrl(entry.youtubeUrl)?.id;
+    const views = id ? YOUTUBE_VIEWS[id] : undefined;
+    return views === undefined ? entry : { ...entry, views };
+  });
 
 /** Página contenedora: reúne los datos y se los pasa a cada sección. */
 @Component({
@@ -41,7 +52,7 @@ import {
 })
 export class Home {
   protected readonly heroPhoto = HERO_PHOTO;
-  protected readonly videoclips = VIDEOCLIPS;
+  protected readonly videoclips = withViews(VIDEOCLIPS);
   protected readonly socialReels = SOCIAL_REELS;
   protected readonly backstageFrames = INTERLUDE_SEQUENCE;
   protected readonly stories = PHOTO_STORIES;

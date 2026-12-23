@@ -48,6 +48,9 @@ const DRAG_THRESHOLD = 6;
 /** Pausa tras la rueda/trackpad horizontal antes de encajar (ms). */
 const WHEEL_IDLE = 140;
 
+/** Visualizaciones con la cifra exacta y punto de miles: 266576 → «266.576» (también 1.234). */
+const formatViews = (views: number) => String(Math.round(views)).replace(/\B(?=(\d{3})+$)/g, '.');
+
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
 /**
@@ -104,8 +107,11 @@ export class VideoRibbon {
   protected readonly heading = (entry: WorkEntry) => entry.title ?? entry.artist;
   protected readonly meta = (entry: WorkEntry) =>
     [entry.context, entry.year].filter((part) => part !== null).join(' · ');
+  /** 937762 → «938 mil»; 1250000 → «1,3 M». */
+  protected readonly views = (entry: WorkEntry) => formatViews(entry.views ?? 0);
   protected readonly linkLabel = (entry: WorkEntry, index: number) =>
     `${this.heading(entry)}, ${this.meta(entry)}. ` +
+    (entry.views === undefined ? '' : `${this.views(entry)} visualizaciones en YouTube. `) +
     (this.videos()[index] ? 'Reproducir videoclip' : 'Ver en YouTube (se abre en una pestaña nueva)');
 
   private readonly stage = viewChild.required<ElementRef<HTMLElement>>('stage');

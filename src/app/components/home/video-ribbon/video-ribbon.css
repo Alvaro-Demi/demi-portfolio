@@ -63,14 +63,16 @@
 }
 
 /* Un octavo de la tarjeta (+1 px para que no se vean rendijas entre franjas). Gira sobre su
-   borde izquierdo: así empieza justo donde acaba la anterior */
+   borde izquierdo: así empieza justo donde acaba la anterior. Recorta solo a los lados: por
+   debajo asoman las visualizaciones (que no cuentan en su alto, el que mide video-ribbon.ts) */
 .rib-slice {
   position: absolute;
   inset-block-start: calc(var(--rib-u) / -2);
   transform-origin: 0 50%;
   inline-size: calc(var(--w) * var(--rib-u) / 8 + 1px);
   block-size: var(--rib-u);
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
   backface-visibility: hidden;
 }
 
@@ -171,6 +173,42 @@
 .rib-go svg {
   inline-size: 40%;
   block-size: auto;
+}
+
+/* --- Visualizaciones: bajo la tarjeta, como los eyebrows (filete rojo + texto) -- */
+
+/* La línea entera, desplazada como la cara para que cada franja enseñe su trozo */
+.rib-views {
+  position: absolute;
+  inset-block-start: calc(100% + var(--rib-u) * 0.05);
+  inset-inline-start: calc(var(--k) * var(--w) * var(--rib-u) / -8);
+  inline-size: calc(var(--w) * var(--rib-u));
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  color: var(--color-text-muted);
+  font-size: max(0.75rem, calc(var(--rib-u) * 0.04));
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rib-views::before {
+  content: '';
+  inline-size: 2em;
+  block-size: 1px;
+  background-color: var(--color-accent);
+}
+
+.rib-views-count {
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.rib-views [data-text]::before {
+  content: attr(data-text);
 }
 
 /* Foco del teclado: filete rojo por dentro de la tarjeta */

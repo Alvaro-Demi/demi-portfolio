@@ -44,6 +44,11 @@ export interface WorkEntry {
   readonly youtubeUrl: string | null;
   /** La portada. En la cinta de videoclips se ve entera: conserva su proporción. */
   readonly photo: Photo;
+  /**
+   * Visualizaciones en YouTube. No se escribe en home.data.ts: la Home la añade desde
+   * youtube-views.ts (lo genera `npm run views`). Sin dato, no se muestra.
+   */
+  readonly views?: number;
 }
 
 /** Reel de Instagram (sección Social Media): vídeo vertical propio y enlace a la publicación. */

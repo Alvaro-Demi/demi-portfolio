@@ -17,7 +17,7 @@ const entry = (id: string, title: string | null, youtubeUrl: string | null, widt
 });
 
 const ENTRIES: readonly WorkEntry[] = [
-  entry('uno', 'Uno', 'https://www.youtube.com/watch?v=unoUNO12345&list=RDunoUNO12345'),
+  { ...entry('uno', 'Uno', 'https://www.youtube.com/watch?v=unoUNO12345&list=RDunoUNO12345'), views: 937762 },
   entry('dos', 'Dos', 'https://www.youtube.com/watch?v=dos', 9000), // muy panorámica; id no válido
   entry('tres', null, null), // sin título ni enlace
 ];
@@ -113,7 +113,9 @@ describe('VideoRibbon', () => {
     expect(uno.getAttribute('href')).toBe('https://www.youtube.com/watch?v=unoUNO12345&list=RDunoUNO12345');
     expect(uno.target).toBe('_blank');
     expect(uno.rel).toBe('noopener noreferrer');
-    expect(uno.getAttribute('aria-label')).toBe('Uno, Videoclip · 2026. Reproducir videoclip');
+    expect(uno.getAttribute('aria-label')).toBe(
+      'Uno, Videoclip · 2026. 937.762 visualizaciones en YouTube. Reproducir videoclip',
+    );
     expect(uno.getAttribute('aria-haspopup')).toBe('dialog');
     // URL que no es un vídeo válido: sigue siendo un enlace normal a YouTube
     expect(dos.getAttribute('aria-label')).toBe('Dos, Videoclip · 2026. Ver en YouTube (se abre en una pestaña nueva)');
@@ -138,6 +140,17 @@ describe('VideoRibbon', () => {
     expect(element.querySelectorAll('app-video-tv').length).toBe(1);
     expect(cards()[0].hasAttribute('data-lent')).toBe(true);
     expect(element.querySelector('.tv-title')?.textContent?.trim()).toBe('Uno');
+  });
+
+  it('muestra las visualizaciones bajo la portada, solo si se conocen', async () => {
+    const { cards } = await render();
+    const [uno, dos] = cards();
+
+    expect(uno.querySelector('.rib-views')?.textContent?.replace(/\s+/g, ' ').trim()).toBe(
+      '937.762 visualizaciones en YouTube',
+    );
+    expect(uno.querySelectorAll('.rib-views').length).toBe(8);
+    expect(dos.querySelector('.rib-views')).toBeNull();
   });
 
   it('con Ctrl/⌘ el clic en la del centro deja que el enlace abra YouTube', async () => {
