@@ -675,31 +675,35 @@
   position: relative;
 }
 
-/* Flecha roja; sobre el relleno rojo del hover pasa a blanco */
+/*
+ * Flecha roja (→): el guion es el inicio del asta y la punta (SVG) la continúa sin hueco, a la
+ * misma altura y con el mismo grosor (2/12 de 0,72em = 0,12em). Al pasar el ratón o enfocar, el
+ * asta se alarga y empuja la punta. Sobre el relleno rojo del hover pasa a blanco.
+ */
 .inquiry__submit-marker {
   display: inline-flex;
   align-items: center;
-  gap: 0.28em;
   color: var(--it-red);
   transition: color 300ms ease-in-out;
 }
 
 .inquiry__submit-dash {
-  display: inline-block;
+  display: block;
   inline-size: 0.38em;
-  block-size: 0.09375em;
+  block-size: 0.12em;
   background-color: currentColor;
   transition: inline-size 0.22s var(--it-ease);
 }
 
 .inquiry__submit-arrow {
   display: block;
+  flex: none;
   inline-size: 0.72em;
   block-size: 0.72em;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
-  transition: transform 0.22s var(--it-ease);
+  stroke-linejoin: miter;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -716,10 +720,6 @@
   .inquiry__submit:hover .inquiry__submit-dash {
     inline-size: 0.62em;
   }
-
-  .inquiry__submit:hover .inquiry__submit-arrow {
-    transform: translate(0.14em, -0.14em);
-  }
 }
 
 .inquiry__submit:focus-visible {
@@ -727,8 +727,8 @@
   outline-color: transparent;
 }
 
-.inquiry__submit:focus-visible .inquiry__submit-arrow {
-  transform: translate(0.14em, -0.14em);
+.inquiry__submit:focus-visible .inquiry__submit-dash {
+  inline-size: 0.62em;
 }
 
 .inquiry__submit:active {
@@ -808,8 +808,6 @@
   }
 
   .inquiry:focus-within .inquiry__signal-mark,
-  .inquiry__submit:hover .inquiry__submit-arrow,
-  .inquiry__submit:focus-visible .inquiry__submit-arrow,
   .inquiry__submit:active {
     transform: none;
   }

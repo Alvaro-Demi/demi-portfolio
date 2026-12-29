@@ -239,7 +239,9 @@
             <span class="inquiry__submit-marker" aria-hidden="true">
               <span class="inquiry__submit-dash"></span>
               <svg class="inquiry__submit-arrow" viewBox="0 0 12 12" focusable="false">
-                <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke-linecap="square" />
+                <!-- Flecha hacia la derecha (↗ en la web es «se abre fuera»; enviar no sale de aquí).
+                     El trazo empieza en x=0 y a media altura: continúa el guion sin cortes -->
+                <path d="M0 6H10M6 2L10 6L6 10" />
               </svg>
             </span>
           </button>
