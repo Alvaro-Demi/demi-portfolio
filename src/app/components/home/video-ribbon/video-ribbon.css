@@ -64,15 +64,16 @@
 
 /* Un octavo de la tarjeta (+1 px para que no se vean rendijas entre franjas). Gira sobre su
    borde izquierdo: así empieza justo donde acaba la anterior. Recorta solo a los lados: por
-   debajo asoman las visualizaciones (que no cuentan en su alto, el que mide video-ribbon.ts) */
+   debajo asoman las visualizaciones (que no cuentan en su alto, el que mide video-ribbon.ts).
+   Con clip-path y no con overflow-x: clip: en Safari (iOS), sobre franjas en 3D, overflow-x
+   recortaba también por abajo y las visualizaciones no se veían */
 .rib-slice {
   position: absolute;
   inset-block-start: calc(var(--rib-u) / -2);
   transform-origin: 0 50%;
   inline-size: calc(var(--w) * var(--rib-u) / 8 + 1px);
   block-size: var(--rib-u);
-  overflow-x: clip;
-  overflow-y: visible;
+  clip-path: inset(0 0 calc(var(--rib-u) * -0.5) 0);
   backface-visibility: hidden;
 }
 
@@ -187,12 +188,19 @@
   align-items: center;
   gap: 0.6em;
   color: var(--color-text-muted);
-  font-size: max(0.75rem, calc(var(--rib-u) * 0.04));
+  /* Móvil: más pequeño, para que la línea quepa bajo la tarjeta sin competir con el título */
+  font-size: 0.625rem;
   font-weight: var(--weight-medium);
   letter-spacing: var(--tracking-wide);
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
+}
+
+@media (min-width: 48rem) {
+  .rib-views {
+    font-size: max(0.75rem, calc(var(--rib-u) * 0.04));
+  }
 }
 
 .rib-views::before {
