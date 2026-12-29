@@ -211,23 +211,22 @@
         </div>
 
         <div class="inquiry__footer">
-          <!-- Estado en letra pequeña (visual: el resultado se anuncia abajo) -->
-          <span class="inquiry__status" aria-hidden="true">
-            @switch (status()) {
-              @case ('sending') {
-                Enviando…
+          <!-- Estado en letra pequeña (visual: el resultado se anuncia abajo). Antes de enviar, nada -->
+          @if (status() !== 'idle') {
+            <span class="inquiry__status" aria-hidden="true">
+              @switch (status()) {
+                @case ('sending') {
+                  Enviando…
+                }
+                @case ('sent') {
+                  Enviado
+                }
+                @case ('error') {
+                  Sin enviar
+                }
               }
-              @case ('sent') {
-                Enviado
-              }
-              @case ('error') {
-                Sin enviar
-              }
-              @default {
-                Listo
-              }
-            }
-          </span>
+            </span>
+          }
 
           <button
             class="inquiry__submit"

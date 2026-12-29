@@ -634,6 +634,8 @@
   display: inline-flex;
   flex: 1;
   max-inline-size: 17rem;
+  /* A la derecha también cuando no hay estado al lado (antes de enviar) */
+  margin-inline-start: auto;
   align-items: center;
   justify-content: space-between;
   gap: 1.15em;
