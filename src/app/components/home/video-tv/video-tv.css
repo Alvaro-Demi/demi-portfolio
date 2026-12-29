@@ -18,8 +18,11 @@
   overscroll-behavior: contain;
 }
 
+/* Una columna del ancho disponible (minmax(0, …)): así la tele nunca se ensancha más que la
+   pantalla por culpa de un título largo, que se recorta o baja de línea dentro de ella */
 .tv-dialog[open] {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
 }
 
@@ -246,13 +249,24 @@
     --chin: 3.75rem;
   }
 
+  /* Crece si el título ocupa dos líneas */
   .tv-chin {
     gap: var(--space-3);
+    block-size: auto;
+    min-block-size: var(--chin);
+    padding-block: var(--space-2);
   }
 
   .tv-info {
     flex-direction: column;
     gap: var(--space-1);
+  }
+
+  /* Título entero, en dos líneas si hace falta, en vez de recortarse */
+  .tv-title {
+    white-space: normal;
+    text-wrap: balance;
+    line-height: 1.05;
   }
 
   .tv-meta {
